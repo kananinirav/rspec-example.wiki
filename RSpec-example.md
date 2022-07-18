@@ -32,6 +32,7 @@ end
 ```
 
 **How to display custom error message**
+
 Example
 ```
 it 'has a custom error message' do
@@ -118,5 +119,79 @@ RSpec.describe Array do
     # or
     it { is_expected.to be_empty }
   end
+end
+```
+**what is described_class?**
+
+If the first argument to an example group is a class, the class is exposed to each example in that example group via the described_class() method.
+
+1. described_class is a default set as describe class ( RSpec.describe Person )
+2. if we have a complex test case and if we change the name of the class then we need to change all occurrences
+3. so we use described_class class then no need to change in all files only change in RSpec.describe NewClassName
+4. dynamically references the class being tested (the one passed as an argument to the top-level describe method).
+5. The advantage is that, if the class name changes, the rest of the spec does not have to change.
+
+Example
+
+```
+class Person
+  attr_reader :name
+
+  def initialize(name)
+    @name = name
+  end
+end
+
+RSpec.describe Person do
+  subject { described_class.new('Nirav') }
+  let(:user) { described_class.new('Kanani') }
+
+  it 'represent great person' do
+    expect(subject.name).to eq('Nirav')
+    expect(user.name).to eq('Kanani')
+  end
+end
+```
+
+**What is shared_examples?**
+Shared examples let you describe the behavior of classes or modules. When declared, a shared group's content is stored. It is only realized in the context of another example group, which provides any context the shared group needs to run.
+
+reduce duplication of code
+
+Example
+
+```
+# frozen_string_literal: true
+
+RSpec.shared_examples 'an object with three element' do
+  it 'return the number of items' do
+    expect(subject.length).to eq(3)
+  end
+end
+
+RSpec.describe Array do
+  subject { [1, 2, 3] }
+  include_examples 'an object with three element'
+end
+
+RSpec.describe String do
+  subject { 'abc' }
+  include_examples 'an object with three element'
+end
+
+RSpec.describe Hash do
+  subject { { a: 1, b: 2, c: 3 } }
+  include_examples 'an object with three element'
+end
+
+class CustomObject
+  def length
+    3
+  end
+end
+
+RSpec.describe CustomObject do
+  subject { described_class.new }
+  include_examples 'an object with three element'
 end
 ```
