@@ -154,9 +154,9 @@ end
 ```
 
 **What is shared_examples?**
-Shared examples let you describe the behavior of classes or modules. When declared, a shared group's content is stored. It is only realized in the context of another example group, which provides any context the shared group needs to run.
 
-reduce duplication of code
+Shared examples let you describe the behavior of classes or modules. When declared, a shared group's content is stored. It is only realized in the context of another example group, which provides any context the shared group needs to run.
+It will reduce the duplication of code
 
 Example
 
@@ -193,5 +193,53 @@ end
 RSpec.describe CustomObject do
   subject { described_class.new }
   include_examples 'an object with three element'
+end
+```
+
+**What is shared_context?**
+
+Use shared_context to define a block that will be evaluated in the context of example groups either locally, using include_context in an example group, or globally using.
+
+Example
+
+```
+# frozen_string_literal: true
+
+RSpec.shared_context 'common' do
+  before do
+    @foods = []
+  end
+
+  def some_helper_method
+    5
+  end
+
+  let(:some_variable) { [1, 2, 3] }
+end
+
+RSpec.describe 'first example group' do
+  include_context 'common'
+
+  it 'can use outside instance variable' do
+    expect(@foods.size).to eq(0)
+    @foods << 'curry'
+    expect(@foods.size).to eq(1)
+  end
+
+  it 'can reuse instance variable across different examples' do
+    expect(@foods.size).to eq(0)
+  end
+
+  it 'can use shared helper method' do
+    expect(some_helper_method).to eq(5)
+  end
+end
+
+RSpec.describe 'second example in different file' do
+  include_context 'common'
+
+  it 'can shared let variable' do
+    expect(some_variable).to eq([1, 2, 3])
+  end
 end
 ```
