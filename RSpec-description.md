@@ -5,7 +5,7 @@
 The first block is described as (RSpec.describe)
 
 Example
-```
+```ruby
 RSpec.describe Card do
   # describle test cases
 end
@@ -17,7 +17,7 @@ After this block, we can divide our complex code into small blocks using ( descr
 After this, we can write a test case using it-block.
 
 Example
-```
+```ruby
 describe 'with even number' do
   it 'should return true' do
     expect(4.even?).to eq(true)
@@ -34,7 +34,7 @@ end
 **How to display custom error message**
 
 Example
-```
+```ruby
 it 'has a custom error message' do
   user.user_name = 'nirav'
   comparison = 'kanani'
@@ -49,7 +49,7 @@ The let method should be called inside an example group. The first argument is t
 (:let) is lazily evaluated and will never be instantiated if you don't call it, while (:let!) is forcefully evaluated before each method call.
 
 Example
-```
+```ruby
 let(:first_array) { [1, 2, 3] } # only initialize when required (lazy-loaded)
 let!(:second_array) { [4, 5, 6] } # Before each test case initialize same as before block
 let(:x) { 1 + 1 }
@@ -59,7 +59,7 @@ let(:y) { x + 10 }
 **Before and after hooks**
 
 Use before and after hooks to execute arbitrary code before and/or after the body of an example is run:
-```
+```ruby
 before(:example) # run before each example
 before(:context) # run one time only, before all of the examples in a group
 
@@ -82,7 +82,7 @@ end
   RSpec supports a one-liner syntax for setting an expectation on the subject. RSpec will give the examples a doc string that is auto-generated from the matcher used in the example. 
 
 Example
-```
+```ruby
 # 1. Implicitly defined subject
 # An instance of the class under test.
 RSpec.describe Hash do
@@ -133,7 +133,7 @@ If the first argument to an example group is a class, the class is exposed to ea
 
 Example
 
-```
+```ruby
 class Person
   attr_reader :name
 
@@ -160,7 +160,7 @@ It will reduce the duplication of code
 
 Example
 
-```
+```ruby
 # frozen_string_literal: true
 
 RSpec.shared_examples 'an object with three element' do
@@ -202,7 +202,7 @@ Use shared_context to define a block that will be evaluated in the context of ex
 
 Example
 
-```
+```ruby
 # frozen_string_literal: true
 
 RSpec.shared_context 'common' do
